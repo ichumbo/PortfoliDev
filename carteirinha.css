@@ -1,0 +1,67 @@
+body {
+    overflow: hidden;
+    width: 100vw;
+}
+
+.carteirinha {
+    width: 650px;
+    height: 650px;
+    background-image: url('/aluno/img/carteirinha.jpeg');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.carteirinha-info {
+    margin-left: 17rem;
+    padding-top: 2rem;
+}
+
+.blocos-carteirinha {
+    display: flex
+;
+    gap: 100px;
+}
+
+.blocos-carteirinha2 {
+    display: flex
+;
+    gap: 95px;
+}
+
+.info-aluno {
+    margin-bottom: 20px;
+}
+
+.info-aluno p {
+    color: #199561
+}
+
+.foto-carteirinha {
+    position: absolute;
+    left: 72px;
+    top: 38px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+@media screen and (max-width: 768px) {
+    .carteirinha {
+        transform: rotate(90deg);
+        background-position: left bottom;
+        width: 90vh;
+        height: 90vh;
+    }
+
+    .foto-carteirinha {
+        top: auto;
+        bottom: 20vh;
+        left: 10vh;
+    }
+
+    .carteirinha-info {
+        padding-top: auto;
+        position: absolute;
+        bottom: 17vh;
+        right: 10vh;
+    }
+}

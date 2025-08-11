@@ -1,0 +1,645 @@
+/* === Reset de estilos globais === */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === Imagens, vídeos e SVGs responsivos === */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* === Estilo de inputs, botões e selects === */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* === Links sem sublinhado === */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* === Parágrafos === */
+p {
+  cursor: default;
+}
+
+/* === Listas sem bullets === */
+ul,
+ol {
+  list-style: none;
+}
+
+/* === Estilo para detalhes e tabelas dentro de detalhes === */
+details {
+  border-radius: 8px;
+  background: #c9e9d2;
+  color: #00ae47;
+  font-weight: bold;
+  overflow: hidden;
+}
+
+details summary {
+  padding: 10px;
+  cursor: pointer;
+}
+
+details summary::marker {
+  content: "";
+}
+
+details summary i {
+  margin-right: 20px;
+}
+
+details:open summary {
+  background-color: #00ae47;
+  color: #ffffff;
+}
+
+details table {
+  border-spacing: 0;
+  overflow: hidden;
+  margin: 20px auto;
+}
+
+details table thead {
+  color: #c9e9d2;
+}
+
+details table thead th {
+  color: #00ae47;
+  padding: 10px;
+  font-weight: bold;
+}
+
+details table tbody tr:nth-child(even) {
+  background-color: #ffffff;
+}
+
+details table tbody tr.current,
+details table tbody tr:hover {
+  background-color: #00ae47;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+details table tbody tr a.button {
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #00ae47;
+  color: #ffffff;
+  display: block;
+  width: fit-content;
+  margin: 5px auto;
+}
+
+details table tbody tr.current a.button,
+details table tbody tr:hover a.button {
+  background-color: lightgray;
+  color: #00ae47;
+}
+
+details table tbody tr {
+  scroll-margin-top: 300px;
+}
+
+details table tbody tr .card_nota {
+  padding: 12px;
+  background: #00ae47;
+  margin: 12px;
+  display: block;
+  width: 70%;
+  color: #fff;
+  font-size: 50px;
+  border-radius: 10px;
+  margin: 0 auto;
+}
+
+details table tbody tr .card_nota .card-header {
+  background: #ffffff;
+  padding: 20px 0;
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 12px;
+}
+
+details table tbody tr:hover .card_nota {
+  background: #c9e9d2;
+  color: #00ae47;
+}
+
+/* === Responsividade === */
+@media screen and (max-width: 768px) {}
+
+/* === Conteúdo principal === */
+.content {
+  padding: 4rem 2rem;
+  text-align: center;
+  color: #00ae47;
+}
+
+.content h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #00ae47;
+}
+
+/* === Estilo geral da página de envio de cartão === */
+#content {
+  margin: 0 auto;
+  padding: 0px 30px;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.send_card p {
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 25px;
+  color: #047933;
+}
+
+.gap-20 {
+  gap: 20px;
+}
+
+.send_card fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  border: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.send_card label:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.send_card button {
+  display: block;
+  margin: 0 auto;
+  background-color: #047933;
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-weight: 600;
+}
+
+.send_card button:hover {
+  background-color: #00ae47;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.send_card label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 2px solid transparent;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  padding-bottom: 12px;
+}
+
+.send_card input[type="radio"] {
+  margin-top: 10px;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  outline: none;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.send_card input[type="radio"]:checked {
+  border: 6px solid #047933;
+  background-color: #fff;
+}
+
+.send_card input[type="radio"]:hover {
+  border-color: #00ae47;
+}
+
+/* === Imagem de logo === */
+.send_card figure.logo {
+  margin: 0;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f8f8;
+}
+
+.send_card figure.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* === Cartões de aniversário === */
+.birth_cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+  padding: 2rem;
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  max-width: 300px;
+  width: 100%;
+  text-align: center;
+  padding-bottom: 1rem;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card .logo {
+  width: 100%;
+  height: 200px;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid #eee;
+}
+
+.card .logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .logo img {
+  transform: scale(1.05);
+}
+
+.card p {
+  font-size: 1rem;
+  color: #444;
+  padding: 1rem;
+  line-height: 1.4;
+}
+
+/* === Responsividade para mobile === */
+@media screen and (max-width: 768px) {
+  .birth_cards {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    padding: 1rem;
+  }
+
+  .card .logo {
+    height: 180px;
+  }
+
+  .card p {
+    font-size: 0.95rem;
+    padding: 0.8rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .card .logo {
+    height: 160px;
+  }
+}
+
+/* === Cartão de aniversariante === */
+.tamanho-card-aniversariante {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  animation: fadeIn 0.6s ease-in-out;
+  box-sizing: border-box;
+}
+
+.text-card {
+  font-size: 2rem;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  background: #00ae47;
+  border-radius: 8px;
+  padding: 4px 0px;
+  margin-top: 10px;
+}
+
+.birthday-container {
+  display: flex;
+  gap: 1rem;
+  justify-items: center;
+  width: 100%;
+  flex-direction: column;
+}
+
+.birthday-card {
+  background-color: #00ae4729;
+  border-radius: 8px;
+  color: inherit;
+}
+
+.birthday-card .logo img {
+  width: 55px;
+  height: 100%;
+}
+
+.birthday-name {
+  font-size: 1.5rem;
+  color: #000;
+}
+
+.birthday-left {
+  display: flex;
+  padding: 10px;
+  gap: 25px;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.birthday-btn {
+  background: #00ae47;
+  padding: 15px 45px;
+  border-radius: 8px;
+  margin-right: 10px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.birthday-content-title {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.birthday-content-subtitle {
+  display: flex;
+  gap: 15px;
+  margin: 0px;
+  line-height: 5px;
+}
+
+.birthday-date {
+  font-size: 20px;
+  color: #00ae47;
+  margin: 0.4rem 0;
+  font-weight: 500;
+}
+
+/* === Animação suave === */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === Responsividade para telas menores === */
+@media screen and (max-width: 768px) {
+  .birthday-card .logo {
+    height: 180px;
+  }
+
+  .text-card {
+    font-size: 1.5rem;
+  }
+
+  .birthday-name {
+    font-size: 1rem;
+  }
+
+  .birthday-date {
+    font-size: 0.9rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .birthday-card .logo {
+    height: 160px;
+  }
+
+  tr td {
+    padding: 0px;
+  }
+
+  details table tbody tr .card_nota {
+    padding: 0px;
+
+    background: #00ae47;
+    display: block;
+    width: 90%;
+    color: #fff;
+    font-size: 15px;
+    border-radius: 5px;
+    margin: 0 auto;
+    padding-bottom: 10px;
+  }
+
+  details table tbody tr .card_nota .card-header {
+    background: #ffffff;
+    padding: 20px 0;
+    border-radius: 3px 3px 0 0;
+    margin-bottom: 12px;
+    border: 2px solid #00ae47;
+    font-size: 20px;
+  }
+
+  details table tbody tr.current,
+  details table tbody tr:hover {
+    background-color: transparent;
+    color: #00ae47;
+    cursor: pointer;
+  }
+
+  details table tbody tr:hover .card_nota {
+    background: #00ae47;
+    color: #c9e9d2;
+  }
+}
+
+
+.container {
+    display: flex
+;
+    gap: 20px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    flex-direction: column;
+    width: 100%;
+    justify-content: space-between;
+    margin: 40px -30px;
+}
+
+
+.box {
+    background: #fff;
+    border-left: 6px solid #28a745;
+    border-right: 6px solid #28a745;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    width: 100vw;
+    max-width: 600px;
+    transition: box-shadow 0.3s ease;
+}
+
+
+.title {
+  color: #28a745;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 8px;
+}
+
+.item {
+  margin-bottom: 20px;
+}
+
+.item label {
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: block;
+  color: #444;
+  font-size: 15px;
+}
+
+.obs-cards .cards-wrapper {
+    display: flex
+;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+.card {
+    flex: 1 1 70px;
+    padding: 5px;
+    min-width: 110px;
+    height: 70px;
+    border-radius: 10px;
+    border: 1.5px solid #ccc;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.card .icon {
+    font-size: 24px;
+    color: #28a745;
+}
+
+.card .icon span {
+  font-size: 14px;
+  color: #28a745;
+}
+
+.card:hover {
+  border-color: #28a745;
+  box-shadow: 0 0 0 3px #e8f7ec;
+  cursor: pointer;
+}
+
+.card.active {
+  background-color: #e8f7ec;
+  border-color: #28a745;
+  box-shadow: 0 0 0 2px #c0ebd2;
+}
+
+.obs {
+  flex: 1 1 100%;
+}
+
+.obs label {
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: block;
+  font-size: 15px;
+}
+
+.obs textarea {
+  width: 100%;
+  height: 180px;
+  resize: none;
+  padding: 12px;
+  font-size: 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.2s ease;
+}
+
+.obs textarea:focus {
+  outline: none;
+  border-color: #28a745;
+  box-shadow: 0 0 0 3px #e8f7ec;
+}

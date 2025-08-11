@@ -1,0 +1,629 @@
+/* === Reset de estilos globais === */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* === Imagens, vídeos e SVGs responsivos === */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* === Estilo de inputs, botões e selects === */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* === Links sem sublinhado === */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* === Parágrafos === */
+p {
+  cursor: default;
+}
+
+/* === Listas sem bullets === */
+ul,
+ol {
+  list-style: none;
+}
+
+/* === Classe para texto grande responsivo === */
+.txt-largest {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* === Estilo para detalhes e tabelas dentro de detalhes === */
+details {
+    border-radius: 8px;
+    background: #c9e9d2;
+    color: #00ae47;
+    font-weight: bold;
+    overflow: hidden;
+    margin: 10px 20px;
+}
+
+details summary {
+  padding: 10px;
+  cursor: pointer;
+}
+
+details summary::marker {
+  content: "";
+}
+
+details summary i {
+  margin-right: 20px;
+}
+
+details:open summary {
+  background-color: #00ae47;
+  color: #ffffff;
+}
+
+details table {
+  border-spacing: 0;
+  overflow-x: auto;
+  margin: 20px auto;
+  width: 100%;
+  display: block;
+  white-space: nowrap;
+}
+
+details table thead {
+  color: #c9e9d2;
+}
+
+details table thead th {
+  color: #00ae47;
+  padding: 10px;
+  font-weight: bold;
+}
+
+details table tbody tr:nth-child(even) {
+  background-color: #ffffff;
+}
+
+details table tbody tr.current,
+details table tbody tr:hover {
+  background-color: #00ae47;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+details table tbody tr a.button {
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #00ae47;
+  color: #ffffff;
+  display: block;
+  width: fit-content;
+  margin: 5px auto;
+}
+
+details table tbody tr.current a.button,
+details table tbody tr:hover a.button {
+  background-color: lightgray;
+  color: #00ae47;
+}
+
+details table tbody tr {
+  scroll-margin-top: 300px;
+}
+
+details table tbody tr .card_nota {
+  padding: 12px;
+  background: #00ae47;
+  margin: 12px auto;
+  display: block;
+  width: 70%;
+  color: #fff;
+  font-size: 2rem;
+  border-radius: 10px;
+}
+
+details table tbody tr .card_nota .card-header {
+  background: #ffffff;
+  padding: 20px 0;
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 12px;
+}
+
+details table tbody tr:hover .card_nota {
+  background: #c9e9d2;
+  color: #00ae47;
+}
+
+/* === Responsividade geral === */
+@media screen and (max-width: 768px) {
+  details {
+    margin: 10px 10px;
+  }
+  
+  details table {
+    font-size: 0.9rem;
+  }
+  
+  details table tbody tr .card_nota {
+    width: 90%;
+    font-size: 1.5rem;
+    padding: 8px;
+  }
+  
+  .txt-largest {
+    font-size: 2rem;
+  }
+}
+
+/* === Conteúdo principal === */
+.content {
+  padding: 4rem 2rem;
+  text-align: center;
+  color: #00ae47;
+}
+
+.content h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #00ae47;
+}
+
+/* === Estilo geral da página de envio de cartão === */
+#content {
+  margin: 50px 0 auto;
+  padding: 0px 30px;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.send_card p {
+  font-size: 1.4rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 25px;
+  color: #047933;
+}
+
+.send_card fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  border: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.send_card label:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.send_card button {
+  display: block;
+  margin: 0 auto;
+  background-color: #047933;
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-weight: 600;
+}
+
+.send_card button:hover {
+  background-color: #00ae47;
+}
+
+.send_card label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 2px solid transparent;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  padding-bottom: 12px;
+}
+
+.send_card input[type="radio"] {
+  margin-top: 10px;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  outline: none;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.send_card input[type="radio"]:checked {
+  border: 6px solid #047933;
+  background-color: #fff;
+}
+
+.send_card input[type="radio"]:hover {
+  border-color: #00ae47;
+}
+
+/* === Imagem de logo === */
+.send_card figure.logo {
+  margin: 0;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f8f8;
+}
+
+.send_card figure.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* === Cartões de aniversário === */
+.birth_cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+  padding: 2rem;
+  margin: 0 auto;
+  max-width: 1200px;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  max-width: 300px;
+  width: 100%;
+  text-align: center;
+  padding-bottom: 1rem;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card .logo {
+  width: 100%;
+  height: 200px;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid #eee;
+}
+
+.card .logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .logo img {
+  transform: scale(1.05);
+}
+
+.card p {
+  font-size: 1rem;
+  color: #444;
+  padding: 1rem;
+  line-height: 1.4;
+}
+
+/* === Responsividade para mobile === */
+@media screen and (max-width: 768px) {
+  .birth_cards {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    padding: 1rem;
+  }
+
+  .card .logo {
+    height: 180px;
+  }
+
+  .card p {
+    font-size: 0.95rem;
+    padding: 0.8rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .card .logo {
+    height: 160px;
+  }
+}
+
+/* === Cartão de aniversariante === */
+.tamanho-card-aniversariante {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  animation: fadeIn 0.6s ease-in-out;
+  box-sizing: border-box;
+}
+
+.text-card {
+  font-size: 2rem;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  background: #00ae47;
+  border-radius: 8px;
+  padding: 4px 0px;
+  margin-top: 10px;
+}
+
+.birthday-container {
+  display: flex;
+  gap: 1rem;
+  justify-items: center;
+  width: 100%;
+  flex-direction: column;
+}
+
+.birthday-card {
+  background-color: #00ae4729;
+  border-radius: 8px;
+  color: inherit;
+}
+
+.birthday-card .logo img {
+  width: 55px;
+  height: 100%;
+}
+
+.birthday-name {
+  font-size: 1.5rem;
+  color: #000;
+}
+
+.birthday-left {
+  display: flex;
+  padding: 10px;
+  gap: 15px;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.birthday-btn {
+  background: #00ae47;
+  padding: 15px 45px;
+  border-radius: 8px;
+  margin-right: 10px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.birthday-content-title {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.birthday-content-subtitle {
+  display: flex;
+  gap: 15px;
+  margin: 0px;
+  line-height: 5px;
+}
+
+.birthday-date {
+  font-size: 20px;
+  color: #00ae47;
+  margin: 0.4rem 0;
+  font-weight: 500;
+}
+
+/* === Animação suave === */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === Responsividade para telas menores === */
+@media screen and (max-width: 768px) {
+  .tamanho-card-aniversariante {
+    padding: 1rem;
+  }
+  
+  .birthday-card .logo {
+    height: 180px;
+  }
+
+  .text-card {
+    font-size: 1.5rem;
+    padding: 8px 0;
+  }
+
+  .birthday-name {
+    font-size: 1.2rem;
+  }
+
+  .birthday-date {
+    font-size: 1rem;
+  }
+  
+  .birthday-left {
+    gap: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .birthday-btn {
+    padding: 10px 20px;
+    font-size: 12px;
+    margin: 10px 0 0 0;
+  }
+  
+  .send_card fieldset {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .tamanho-card-aniversariante {
+    padding: 0.5rem;
+  }
+  
+  .text-card {
+    font-size: 1.2rem;
+    padding: 6px 0;
+    margin-bottom: 1rem;
+  }
+  
+  .birthday-card {
+    margin-bottom: 0.3rem;
+    padding: 6px;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  
+  .birthday-left {
+    padding: 6px;
+    gap: 8px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 50px;
+  }
+  
+  .birthday-content-title {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .birthday-name {
+    font-size: 0.85rem;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .birthday-date {
+    font-size: 0.75rem;
+    margin: 0;
+    white-space: nowrap;
+  }
+  
+  .birthday-content-subtitle {
+    gap: 5px;
+    line-height: 1;
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .birthday-card .logo img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  
+  .birthday-btn {
+    padding: 4px 8px;
+    font-size: 9px;
+    margin: 0;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  
+  .txt-largest {
+    font-size: 1.5rem;
+  }
+  
+  .send_card fieldset {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .send_card figure.logo {
+    height: 150px;
+  }
+  
+  details {
+    margin: 10px 5px;
+  }
+  
+  details table {
+    font-size: 0.8rem;
+  }
+
+  details table tbody tr .card_nota {
+    padding: 8px;
+    width: 95%;
+    font-size: 1rem;
+    margin: 5px auto;
+  }
+
+  details table tbody tr .card_nota .card-header {
+    padding: 15px 0;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+}

@@ -1,0 +1,88 @@
+/* CSS Variables - Sistema de Design Padronizado */
+:root {
+  /* Breakpoints */
+  --breakpoint-tablet: 1024px;
+  --breakpoint-mobile: 768px;
+  --breakpoint-small: 480px;
+  
+  /* Cores */
+  --color-primary: #00ae47;
+  --color-primary-dark: #047b35;
+  --color-white: #ffffff;
+  --color-light-gray: #ececec;
+  --color-gray: #a6a6a6;
+  --color-dark-gray: #616161;
+  --color-success: #00ae47;
+  --color-warning: #fda116;
+  --color-danger: #ae0000;
+  
+  /* Espaçamentos */
+  --spacing-xs: 5px;
+  --spacing-sm: 10px;
+  --spacing-md: 15px;
+  --spacing-lg: 20px;
+  --spacing-xl: 30px;
+  
+  /* Fontes */
+  --font-size-xs: 10px;
+  --font-size-sm: 12px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-xxl: 24px;
+  
+  /* Sombras */
+  --shadow-light: rgba(0, 0, 0, 0.1);
+  --shadow-medium: rgba(0, 0, 0, 0.16);
+  --shadow-dark: rgba(0, 0, 0, 0.3);
+  
+  /* Bordas */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 10px;
+  --border-radius-xl: 20px;
+  
+  /* Transições */
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.3s ease;
+  --transition-slow: 0.4s ease-in-out;
+}
+
+/* Utilitários Responsivos */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+@media screen and (max-width: 1024px) {
+  .container {
+    padding: 0 var(--spacing-sm);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    padding: 0 var(--spacing-xs);
+  }
+}
+
+/* Classes utilitárias para responsividade */
+.hide-mobile {
+  display: block;
+}
+
+.show-mobile {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .hide-mobile {
+    display: none;
+  }
+  
+  .show-mobile {
+    display: block;
+  }
+}
